@@ -1,5 +1,6 @@
 # Importation des librairies nécessaires et initialisation de la fenêtre Pyxel
 import pyxel # type: ignore
+import random
 import Class
 import Police
 from Calcul_geometrie import Geometrie
@@ -26,6 +27,7 @@ class App:
         self.menu_en_jeu = False
         self.choix_code = False
         self.menu_mode = False
+        self.indice = False
         self.gagner = False
         self.perdu = False
         self.aide = False
@@ -59,7 +61,7 @@ class App:
             "- Votre but est de deviner la combinaison de",
             "  couleurs choisi par l'ordinateur",
             "- Cliquez sur les formes colorees pour composer",
-            "  votre proposition",
+            "  votre proposition, Vous avez droit a un indice",
             "- Une fois votre proposition complete, appuyez",
             '  sur le bouton "valider"',
             "- Un resultat s'affiche a cote de votre",
@@ -101,13 +103,17 @@ class App:
         self.textes["valider"] = Class.Texte(None, None, None, None)
         self.textes.pop("consigne_1", None)
         self.textes.pop("consigne_2", None)
-    
+        self.textes["indice"] = Class.Texte(114, 47, "Indice", 7)
+        self.formes["indice"] = Class.Forme("cercle", 11, 125, 50, 18)
+
     def reinitialiser_les_variables(self):
         self.essai = 0
         self.combinaison_prete = False
+        self.indice = False
         self.liste_historique_propositions_barette.clear()
         self.liste_historique_propositions_bouton.clear()
-        self.textes_police = [Police.PoliceBitmap(125, 52, "?",7)]
+        self.textes_police.clear()
+        self.liste_boutons_clique.clear()
         self.formes = {
                     "effacer_forme": Class.Forme("rectangle", 0, 5, 162, 40, 20),
                     "menu_en_jeu": Class.Forme("rectangle", 13, 230, 242, 20, 20),
@@ -120,6 +126,7 @@ class App:
             "valider": Class.Texte(None, None, None, None),
             "essai": Class.Texte(110, 5, "Essai:" + str(self.essai), 0),
             "effacer": Class.Texte(12, 169, "Effacer", 7),
+            "indice": Class.Texte(114, 47, "Indice", 7),
                     }
 
     # Fonctions calcul update et graphique draw
@@ -308,10 +315,19 @@ class App:
             if len(self.liste_boutons_clique) == 4 and "bouton_valider" not in self.formes:
                 self.formes["bouton_valider"] = Class.Forme("rectangle", 0, 203, 162, 40, 20)
                 self.textes["valider"] = Class.Texte(210, 168, "Valider", 7)
+
             # Vérifie et supprime le bouton valider si moins de 4 boutons sont cliqués
             elif "bouton_valider" in self.formes and len(self.liste_boutons_clique) < 4:
                 self.formes.pop("bouton_valider")
                 self.textes.pop("valider")
+
+            # Donne un indice si le bouton indice est cliqué 
+            if (Geometrie.pythagore((pyxel.mouse_x - 125), (pyxel.mouse_y - 50)) <= 18
+                and pyxel.btnp(pyxel.MOUSE_BUTTON_LEFT)
+                and not self.indice
+                and self.combinaison_prete):
+                self.indice = True
+                self.textes["texte_indice"] = Class.Texte(95, 70, ("Il y a du " + random.choice(self.liste_combinaison_secrete).texte_couleur), 0)
 
             # Approche la souris du bouton pour accéder au menu en jeu
             if (215 <=pyxel.mouse_x <= 250
@@ -344,6 +360,11 @@ class App:
                                               Police.PoliceBitmap(93, 113, "Rejouer", 7),
                                               Police.PoliceBitmap(107, 153, "Menu", 7)])
                     self.ecran_menu_en_jeu_pret = True
+
+            # Empêche l'affichage du bouton indice lorsque le joueur 1 choisit le code secret
+            if self.choix_code:
+                self.textes.pop("indice", None)
+                self.formes.pop("indice", None)
 
             # Choix de la combianison par le joueur 1
             if (len(self.liste_boutons_clique) == 4
@@ -402,8 +423,9 @@ class App:
                 "menu_en_jeu_l1": Class.Forme("rectangle", 0, 233, 247, 14, 2),
                 "menu_en_jeu_l2": Class.Forme("rectangle", 0, 233, 252, 14, 2),
                 "menu_en_jeu_l3": Class.Forme("rectangle", 0, 233, 257, 14, 2),
+                "indice": Class.Forme("cercle", 11, 125, 50, 18),
             }
-            self.textes_police = [Police.PoliceBitmap(125, 52, "?",7)]
+            self.textes_police.clear()
 
         # Vérifie si le bouton rejouer du menu en jeu est cliqué
         if (

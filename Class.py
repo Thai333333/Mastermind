@@ -18,6 +18,9 @@ class Bouton:
         self.debut_y = 1
         self.echelle = 6
         self.ecart_historique = 30
+        
+        self.liste_couleur = ["Rouge", "Bleu", "Vert", "Orange", "Jaune", "Violet"]
+        self.texte_couleur: str = self.liste_couleur[self.couleur]
 
     def calcul_bar_du_bas_position(self) -> None :
         self.x = 23 + 40*self.couleur
