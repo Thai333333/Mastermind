@@ -325,7 +325,8 @@ class App:
             if (Geometrie.pythagore((pyxel.mouse_x - 125), (pyxel.mouse_y - 50)) <= 18
                 and pyxel.btnp(pyxel.MOUSE_BUTTON_LEFT)
                 and not self.indice
-                and self.combinaison_prete):
+                and (self.combinaison_prete
+                or self.mode_1_joueur)):
                 self.indice = True
                 self.textes["texte_indice"] = Class.Texte(95, 70, ("Il y a du " + random.choice(self.liste_combinaison_secrete).texte_couleur), 0)
 
