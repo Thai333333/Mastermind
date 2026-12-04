@@ -103,8 +103,8 @@ class App:
         self.textes["valider"] = Class.Texte(None, None, None, None)
         self.textes.pop("consigne_1", None)
         self.textes.pop("consigne_2", None)
-        self.textes["indice"] = Class.Texte(114, 47, "Indice", 7)
-        self.formes["indice"] = Class.Forme("cercle", 11, 125, 50, 18)
+        self.textes["indice"] = Class.Texte(114, 45, "Indice", 7)
+        self.formes["indice"] = Class.Forme("cercle", 11, 125, 48, 18)
 
     def reinitialiser_les_variables(self):
         self.essai = 0
@@ -120,13 +120,13 @@ class App:
                     "menu_en_jeu_l1": Class.Forme("rectangle", 0, 233, 247, 14, 2),
                     "menu_en_jeu_l2": Class.Forme("rectangle", 0, 233, 252, 14, 2),
                     "menu_en_jeu_l3": Class.Forme("rectangle", 0, 233, 257, 14, 2),
-                    "indice": Class.Forme("cercle", 11, 125, 50, 18),
+                    "indice": Class.Forme("cercle", 11, 125, 46, 18),
                     }
         self.textes = {
             "valider": Class.Texte(None, None, None, None),
             "essai": Class.Texte(110, 5, "Essai:" + str(self.essai), 0),
             "effacer": Class.Texte(12, 169, "Effacer", 7),
-            "indice": Class.Texte(114, 47, "Indice", 7),
+            "indice": Class.Texte(114, 43, "Indice", 7),
                     }
 
     # Fonctions calcul update et graphique draw
@@ -328,7 +328,7 @@ class App:
                 and (self.combinaison_prete
                 or self.mode_1_joueur)):
                 self.indice = True
-                self.textes["texte_indice"] = Class.Texte(95, 70, ("Il y a du " + random.choice(self.liste_combinaison_secrete).texte_couleur), 0)
+                self.textes["texte_indice"] = Class.Texte(95, 67, ("Il y a du " + random.choice(self.liste_combinaison_secrete).texte_couleur), 0)
 
             # Approche la souris du bouton pour accéder au menu en jeu
             if (215 <=pyxel.mouse_x <= 250
