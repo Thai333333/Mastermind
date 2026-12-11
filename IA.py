@@ -1,3 +1,5 @@
+# Projet suivant pour le jeu
+
 import pickle
 import os
 import random

@@ -1,3 +1,5 @@
+# Non utilisé pour le moment
+
 import pytest
 from pyxel import *
 from Projet_mastermind import*

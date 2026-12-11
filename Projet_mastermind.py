@@ -1,4 +1,5 @@
 # Importation des librairies nécessaires et initialisation de la fenêtre Pyxel
+# Non utilisé pour le moment
 
 from random import*
 import pyxel

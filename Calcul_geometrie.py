@@ -1,3 +1,5 @@
+# Calcul de géométrie
+
 from math import sqrt, pi
 
 class Geometrie:
